@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>动手练习 - JavaScript 学习指南</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>动手练习</h1>
+        <p class="subtitle">代码练习 + 选择题测试</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="chapter01.html">基础语法</a></li>
+            <li><a href="chapter02.html">数据类型</a></li>
+            <li><a href="chapter03.html">运算符</a></li>
+            <li><a href="chapter04.html">流程控制</a></li>
+            <li><a href="chapter05.html">函数</a></li>
+            <li><a href="chapter06.html">数组</a></li>
+            <li><a href="chapter07.html">对象</a></li>
+            <li><a href="chapter08.html">JS特有概念</a></li>
+            <li><a href="practice.html" class="active">动手练习</a></li>
+            <li><a href="exam.html">考试</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="page-layout">
+            <aside class="sidebar">
+                <div class="sidebar-title">选择章节</div>
+                <a href="#chapter-1" class="sidebar-link active" onclick="loadChapter(1)">第1章 基础语法</a>
+                <a href="#chapter-2" class="sidebar-link" onclick="loadChapter(2)">第2章 数据类型</a>
+                <a href="#chapter-3" class="sidebar-link" onclick="loadChapter(3)">第3章 运算符</a>
+                <a href="#chapter-4" class="sidebar-link" onclick="loadChapter(4)">第4章 流程控制</a>
+                <a href="#chapter-5" class="sidebar-link" onclick="loadChapter(5)">第5章 函数</a>
+                <a href="#chapter-6" class="sidebar-link" onclick="loadChapter(6)">第6章 数组</a>
+                <a href="#chapter-7" class="sidebar-link" onclick="loadChapter(7)">第7章 对象</a>
+                <a href="#chapter-8" class="sidebar-link" onclick="loadChapter(8)">第8章 JS特有概念</a>
+            </aside>
+
+            <div class="page-content">
+                <!-- 章节选择器（移动端） -->
+                <div class="practice-chapter-select">
+                    <label>选择章节：</label>
+                    <select id="chapter-select" onchange="loadChapter(this.value)">
+                        <option value="1">第1章 基础语法</option>
+                        <option value="2">第2章 数据类型</option>
+                        <option value="3">第3章 运算符</option>
+                        <option value="4">第4章 流程控制</option>
+                        <option value="5">第5章 函数</option>
+                        <option value="6">第6章 数组</option>
+                        <option value="7">第7章 对象</option>
+                        <option value="8">第8章 JS特有概念</option>
+                    </select>
+                </div>
+
+                <!-- 练习类型切换 -->
+                <div class="practice-tabs">
+                    <button class="practice-tab active" onclick="switchTab('code')">代码练习</button>
+                    <button class="practice-tab" onclick="switchTab('quiz')">选择题</button>
+                </div>
+
+                <!-- 代码练习区 -->
+                <section id="practice-code" class="practice-section">
+                    <h2 id="code-title">第1章 代码练习</h2>
+                    <p id="code-desc">完成以下代码练习，点击"运行"查看结果。</p>
+
+                    <!-- 代码题列表 -->
+                    <div id="code-exercises"></div>
+                </section>
+
+                <!-- 选择题区 -->
+                <section id="practice-quiz" class="practice-section" style="display:none">
+                    <h2 id="quiz-title">第1章 选择题</h2>
+                    <p id="quiz-desc">每次随机抽取10道选择题，选择正确答案后查看解析。</p>
+
+                    <!-- 选择题列表 -->
+                    <div id="quiz-list"></div>
+
+                    <!-- 提交按钮 -->
+                    <div class="quiz-submit">
+                        <button class="btn btn-run" onclick="submitQuiz()">提交答案</button>
+                        <button class="btn btn-reset" onclick="resetQuiz()">重新答题</button>
+                    </div>
+
+                    <!-- 成绩显示 -->
+                    <div id="quiz-result" class="quiz-result" style="display:none"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p><a href="index.html">返回首页</a></p>
+    </footer>
+
+    <script src="editor.js"></script>
+    <script src="practice.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第1章：基础语法 - JavaScript 学习指南</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>第1章：基础语法</h1>
+        <p class="subtitle">变量声明、输出语句、代码风格</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="chapter01.html" class="active">基础语法</a></li>
+            <li><a href="chapter02.html">数据类型</a></li>
+            <li><a href="chapter03.html">运算符</a></li>
+            <li><a href="chapter04.html">流程控制</a></li>
+            <li><a href="chapter05.html">函数</a></li>
+            <li><a href="chapter06.html">数组</a></li>
+            <li><a href="chapter07.html">对象</a></li>
+            <li><a href="chapter08.html">JS特有概念</a></li>
+            <li><a href="practice.html">动手练习</a></li>
+            <li><a href="exam.html">考试</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="page-layout">
+            <aside class="sidebar">
+                <div class="sidebar-title">本章目录</div>
+                <a href="#section-1-1" class="sidebar-link">1.1 变量声明</a>
+                <a href="#section-1-2" class="sidebar-link">1.2 输出语句</a>
+                <a href="#section-1-3" class="sidebar-link">1.3 代码风格</a>
+                <a href="#section-1-4" class="sidebar-link">1.4 注释</a>
+                <a href="#section-summary" class="sidebar-link">本章小结</a>
+            </aside>
+            <div class="page-content">
+        <!-- 1.1 变量声明 -->
+        <section id="section-1-1">
+            <h2>1.1 变量声明</h2>
+            <p>Java 和 JS 在变量声明上有很大差异：</p>
+
+            <div class="code-compare">
+                <div class="code-block">
+                    <div class="code-header java">Java</div>
+                    <div class="code-content">
+<pre><span class="comment">// Java 必须声明类型</span>
+<span class="type">int</span> age = <span class="number">25</span>;
+<span class="type">String</span> name = <span class="string">"张三"</span>;
+<span class="type">double</span> price = <span class="number">99.9</span>;
+
+<span class="comment">// 常量</span>
+<span class="keyword">final</span> <span class="type">int</span> MAX = <span class="number">100</span>;</pre>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header js">JavaScript</div>
+                    <div class="code-content">
+<pre><span class="comment">// JS 不需要声明类型</span>
+<span class="keyword">let</span> age = <span class="number">25</span>;
+<span class="keyword">let</span> name = <span class="string">"张三"</span>;
+<span class="keyword">let</span> price = <span class="number">99.9</span>;
+
+<span class="comment">// 常量</span>
+<span class="keyword">const</span> MAX = <span class="number">100</span>;
+
+<span class="comment">// 旧语法（不推荐）</span>
+<span class="keyword">var</span> oldWay = <span class="string">"不推荐使用"</span>;</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="diff-highlight">
+                <h4>关键差异：</h4>
+                <ul>
+                    <li>Java 必须声明类型（int, String 等），JS 用 <code>let</code> 或 <code>const</code></li>
+                    <li>JS 的 <code>let</code> = Java 的普通变量</li>
+                    <li>JS 的 <code>const</code> = Java 的 <code>final</code></li>
+                    <li>避免使用 <code>var</code>，它是旧语法</li>
+                </ul>
+            </div>
+
+            <div class="concept-box">
+                <h4>什么时候用 let 和 const？</h4>
+                <p>默认用 <code>const</code>，只有需要重新赋值时才用 <code>let</code></p>
+            </div>
+        </section>
+
+        <!-- 1.2 输出语句 -->
+        <section id="section-1-2">
+            <h2>1.2 输出语句</h2>
+            <p>Java 使用 System.out.println()，JS 有多种输出方式：</p>
+
+            <div class="code-compare">
+                <div class="code-block">
+                    <div class="code-header java">Java</div>
+                    <div class="code-content">
+<pre><span class="comment">// 控制台输出</span>
+System.out.println(<span class="string">"Hello"</span>);
+System.out.print(<span class="string">"不换行"</span>);</pre>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header js">JavaScript</div>
+                    <div class="code-content">
+<pre><span class="comment">// 控制台输出（最常用）</span>
+console.log(<span class="string">"Hello"</span>);
+
+<span class="comment">// 页面输出</span>
+document.write(<span class="string">"写入页面"</span>);</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1.3 代码风格 -->
+        <section id="section-1-3">
+            <h2>1.3 代码风格</h2>
+            <p>JS 的代码风格和 Java 类似，但有一些区别：</p>
+
+            <div class="code-compare">
+                <div class="code-block">
+                    <div class="code-header java">Java</div>
+                    <div class="code-content">
+<pre><span class="comment">// 语句必须以分号结尾</span>
+<span class="type">int</span> x = <span class="number">10</span>;
+
+<span class="comment">// 类名首字母大写</span>
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="type">MyClass</span> { }</pre>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header js">JavaScript</div>
+                    <div class="code-content">
+<pre><span class="comment">// 分号可选（但建议加上）</span>
+<span class="keyword">let</span> x = <span class="number">10</span>
+
+<span class="comment">// ES6+ 有 class 语法</span>
+<span class="keyword">class</span> <span class="type">MyClass</span> { }</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4>JS 文件扩展名</h4>
+                <p>Java 用 <code>.java</code>，JS 用 <code>.js</code></p>
+                <p>JS 代码可以直接写在 HTML 的 <code>&lt;script&gt;</code> 标签中</p>
+            </div>
+        </section>
+
+        <!-- 1.4 注释 -->
+        <section id="section-1-4">
+            <h2>1.4 注释</h2>
+            <p>注释语法完全一样：</p>
+
+            <div class="code-compare">
+                <div class="code-block">
+                    <div class="code-header java">Java</div>
+                    <div class="code-content">
+<pre><span class="comment">// 单行注释</span>
+
+<span class="comment">/*
+   多行注释
+*/</span>
+
+<span class="comment">/**
+ * 文档注释
+ */</span></pre>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header js">JavaScript</div>
+                    <div class="code-content">
+<pre><span class="comment">// 单行注释</span>
+
+<span class="comment">/*
+   多行注释
+   和Java一样
+*/</span></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tips" id="section-summary">
+            <h2>本章小结</h2>
+            <ul>
+                <li>JS 用 <code>let</code> 声明变量，<code>const</code> 声明常量</li>
+                <li>JS 不需要声明数据类型</li>
+                <li>用 <code>console.log()</code> 输出到控制台</li>
+                <li>注释语法和 Java 完全一样</li>
+                <li>语句结尾的分号可选，但建议加上</li>
+            </ul>
+        </section>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <nav class="chapter-nav">
+            <a class="hidden" href="#">占位</a>
+            <a href="index.html" title="首页">⌂</a>
+            <a href="chapter02.html" title="下一章">›</a>
+        </nav>
+    </footer>
+
+    <script src="editor.js"></script>
+    <script src="chapter01.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>期末考试 - JavaScript 学习指南</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>期末考试</h1>
+        <p class="subtitle">40 道选择题 + 5 道代码题 | 满分 100 分 | 限时 60 分钟</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="chapter01.html">基础语法</a></li>
+            <li><a href="chapter02.html">数据类型</a></li>
+            <li><a href="chapter03.html">运算符</a></li>
+            <li><a href="chapter04.html">流程控制</a></li>
+            <li><a href="chapter05.html">函数</a></li>
+            <li><a href="chapter06.html">数组</a></li>
+            <li><a href="chapter07.html">对象</a></li>
+            <li><a href="chapter08.html">JS特有概念</a></li>
+            <li><a href="practice.html">动手练习</a></li>
+            <li><a href="exam.html" class="active">考试</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- 模式选择（开始前显示） -->
+        <div id="exam-intro" class="exam-intro">
+            <div class="exam-mode-select">
+                <div class="exam-intro-card">
+                    <h2>JavaScript 期末考试</h2>
+                    <div class="exam-rules">
+                        <h3>考试规则</h3>
+                        <ul>
+                            <li>共 <strong>45 道题</strong>：40 道选择题 + 5 道代码题</li>
+                            <li>选择题每题 <strong>1.5 分</strong>，共 60 分</li>
+                            <li>代码题每题 <strong>8 分</strong>，共 40 分</li>
+                            <li>总分 <strong>100 分</strong>，限时 <strong>60 分钟</strong></li>
+                            <li>选择题从 800 道题库中随机抽取，代码题为固定题库</li>
+                            <li>代码题需输出与标准答案一致才能得分</li>
+                            <li>倒计时结束将自动提交</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-start" onclick="startExam()">开始考试</button>
+                </div>
+                <div class="exam-intro-card quiz-card">
+                    <h2>章节小测</h2>
+                    <div class="exam-rules">
+                        <h3>小测规则</h3>
+                        <ul>
+                            <li>自选 <strong>1-8 章</strong>，最多 <strong>20 道选择题 + 2 道代码题</strong></li>
+                            <li>选择题共 <strong>80 分</strong>，代码题每题 <strong>10 分</strong>共 20 分</li>
+                            <li>总分 <strong>100 分</strong>，限时 <strong>15-22 分钟</strong></li>
+                            <li>题目从所选章节题库中随机抽取</li>
+                            <li>代码题需输出与标准答案一致才能得分</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-start" onclick="showQuizConfig()">开始小测</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 小测配置（选择章节后显示） -->
+        <div id="quiz-config" class="quiz-config" style="display:none">
+            <div class="quiz-config-card">
+                <h2>小测配置</h2>
+                <div class="quiz-config-section">
+                    <h3>选择章节（可多选）</h3>
+                    <div class="chapter-checkbox-grid">
+                        <label class="chapter-checkbox"><input type="checkbox" name="quiz-chapter" value="1"><span>第1章 基础语法</span></label>
+                        <label class="chapter-checkbox"><input type="checkbox" name="quiz-chapter" value="2"><span>第2章 数据类型</span></label>
+                        <label class="chapter-checkbox"><input type="checkbox" name="quiz-chapter" value="3"><span>第3章 运算符</span></label>
+                        <label class="chapter-checkbox"><input type="checkbox" name="quiz-chapter" value="4"><span>第4章 流程控制</span></label>
+                        <label class="chapter-checkbox"><input type="checkbox" name="quiz-chapter" value="5"><span>第5章 函数</span></label>
+                        <label class="chapter-checkbox"><input type="checkbox" name="quiz-chapter" value="6"><span>第6章 数组</span></label>
+                        <label class="chapter-checkbox"><input type="checkbox" name="quiz-chapter" value="7"><span>第7章 对象</span></label>
+                        <label class="chapter-checkbox"><input type="checkbox" name="quiz-chapter" value="8"><span>第8章 JS特有概念</span></label>
+                    </div>
+                    <p class="quiz-config-hint" id="chapter-hint">请至少选择一个章节</p>
+                </div>
+                <div class="quiz-config-section">
+                    <h3>题目分配预览</h3>
+                    <div id="quiz-preview" class="quiz-preview"></div>
+                </div>
+                <div class="quiz-config-actions">
+                    <button class="btn btn-reset" onclick="hideQuizConfig()">返回</button>
+                    <button class="btn btn-start" id="btn-start-quiz" onclick="startQuiz()" disabled>开始小测</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 考试区域（开始后显示） -->
+        <div id="exam-area" style="display:none">
+            <!-- 顶部信息栏 -->
+            <div class="exam-bar">
+                <div class="exam-timer" id="exam-timer">
+                    <span class="timer-icon">&#9202;</span>
+                    <span id="timer-display">60:00</span>
+                </div>
+                <div class="exam-progress-wrap">
+                    <div class="exam-progress-text" id="progress-text">已答 0/45 题</div>
+                    <div class="exam-progress-bar">
+                        <div class="exam-progress-fill" id="progress-fill" style="width:0%"></div>
+                    </div>
+                </div>
+                <button class="btn btn-submit-exam" onclick="submitExam()">交卷</button>
+            </div>
+
+            <!-- 选择题区域 -->
+            <section class="exam-section">
+                <h2 class="exam-section-title">一、选择题（40 题 &times; 1.5 分 = 60 分）</h2>
+                <div id="exam-quiz-list"></div>
+            </section>
+
+            <!-- 代码题区域 -->
+            <section class="exam-section">
+                <h2 class="exam-section-title">二、代码题（5 题 &times; 8 分 = 40 分）</h2>
+                <div id="exam-code-list"></div>
+            </section>
+
+            <!-- 底部提交 -->
+            <div class="exam-bottom-submit">
+                <button class="btn btn-submit-exam" onclick="submitExam()">交卷</button>
+            </div>
+        </div>
+
+        <!-- 成绩展示 -->
+        <div id="exam-result" class="exam-result" style="display:none"></div>
+    </main>
+
+    <footer>
+        <p><a href="practice.html">← 返回练习</a> | <a href="index.html">首页</a></p>
+    </footer>
+
+    <script src="editor.js"></script>
+    <script src="practice.js"></script>
+    <script src="exam.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

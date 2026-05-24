@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第2章：数据类型 - JavaScript 学习指南</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>第2章：数据类型</h1>
+        <p class="subtitle">基本类型、类型转换、typeof</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="chapter01.html">基础语法</a></li>
+            <li><a href="chapter02.html" class="active">数据类型</a></li>
+            <li><a href="chapter03.html">运算符</a></li>
+            <li><a href="chapter04.html">流程控制</a></li>
+            <li><a href="chapter05.html">函数</a></li>
+            <li><a href="chapter06.html">数组</a></li>
+            <li><a href="chapter07.html">对象</a></li>
+            <li><a href="chapter08.html">JS特有概念</a></li>
+            <li><a href="practice.html">动手练习</a></li>
+            <li><a href="exam.html">考试</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="page-layout">
+            <aside class="sidebar">
+                <div class="sidebar-title">本章目录</div>
+                <a href="#section-2-1" class="sidebar-link">2.1 数据类型对比</a>
+                <a href="#section-2-2" class="sidebar-link">2.2 typeof 操作符</a>
+                <a href="#section-2-3" class="sidebar-link">2.3 类型转换</a>
+                <a href="#section-2-4" class="sidebar-link">2.4 特殊数值</a>
+                <a href="#section-summary" class="sidebar-link">本章小结</a>
+            </aside>
+            <div class="page-content">
+        <!-- 2.1 数据类型对比 -->
+        <section id="section-2-1">
+            <h2>2.1 数据类型对比</h2>
+            <p>Java 是强类型语言，JS 是弱类型语言：</p>
+
+            <div class="code-compare">
+                <div class="code-block">
+                    <div class="code-header java">Java（强类型）</div>
+                    <div class="code-content">
+<pre><span class="comment">// 整数类型</span>
+<span class="type">int</span> a = <span class="number">10</span>;
+<span class="type">long</span> b = <span class="number">100L</span>;
+<span class="type">short</span> c = <span class="number">5</span>;
+<span class="type">byte</span> d = <span class="number">1</span>;
+
+<span class="comment">// 浮点类型</span>
+<span class="type">float</span> e = <span class="number">3.14f</span>;
+<span class="type">double</span> f = <span class="number">3.14</span>;
+
+<span class="comment">// 字符类型</span>
+<span class="type">char</span> g = <span class="string">'A'</span>;
+
+<span class="comment">// 布尔类型</span>
+<span class="type">boolean</span> h = <span class="keyword">true</span>;
+
+<span class="comment">// 字符串（引用类型）</span>
+<span class="type">String</span> i = <span class="string">"Hello"</span>;</pre>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header js">JavaScript（弱类型）</div>
+                    <div class="code-content">
+<pre><span class="comment">// 数字类型（不区分整数和浮点）</span>
+<span class="keyword">let</span> a = <span class="number">10</span>;       <span class="comment">// 整数</span>
+<span class="keyword">let</span> b = <span class="number">3.14</span>;     <span class="comment">// 浮点数</span>
+<span class="keyword">let</span> c = <span class="number">Infinity</span>; <span class="comment">// 无穷大</span>
+<span class="keyword">let</span> d = <span class="number">NaN</span>;      <span class="comment">// 非数字</span>
+
+<span class="comment">// 字符串</span>
+<span class="keyword">let</span> e = <span class="string">"Hello"</span>;
+<span class="keyword">let</span> f = <span class="string">'World'</span>;
+<span class="keyword">let</span> g = `<span class="string">模板字符串</span>`;
+
+<span class="comment">// 布尔类型</span>
+<span class="keyword">let</span> h = <span class="keyword">true</span>;
+
+<span class="comment">// 特殊类型</span>
+<span class="keyword">let</span> i = <span class="keyword">null</span>;
+<span class="keyword">let</span> j = <span class="keyword">undefined</span>;</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="diff-highlight">
+                <h4>关键差异：</h4>
+                <ul>
+                    <li>JS 不区分整数和浮点数，统一用 <code>Number</code></li>
+                    <li>JS 没有 <code>char</code> 类型，单个字符也是字符串</li>
+                    <li>JS 有 <code>null</code> 和 <code>undefined</code> 两个"空"值</li>
+                    <li>JS 有 <code>NaN</code>（Not a Number）表示非数字</li>
+                </ul>
+            </div>
+
+            <button class="btn btn-run" onclick="demo1()">运行示例</button>
+            <div class="output-area">
+                <h4>输出结果：</h4>
+                <div id="output1" class="output-content"></div>
+            </div>
+        </section>
+
+        <!-- 2.2 typeof 操作符 -->
+        <section id="section-2-2">
+            <h2>2.2 typeof 操作符</h2>
+            <p>JS 用 <code>typeof</code> 检查变量类型：</p>
+
+            <div class="code-compare">
+                <div class="code-block">
+                    <div class="code-header java">Java</div>
+                    <div class="code-content">
+<pre><span class="comment">// Java 用 getClass() 或 instanceof</span>
+<span class="type">String</span> str = <span class="string">"Hello"</span>;
+System.out.println(str.getClass());
+<span class="comment">// 输出: class java.lang.String</span>
+
+<span class="keyword">if</span> (str <span class="keyword">instanceof</span> <span class="type">String</span>) {
+    System.out.println(<span class="string">"是字符串"</span>);
+}</pre>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header js">JavaScript</div>
+                    <div class="code-content">
+<pre><span class="comment">// JS 用 typeof 操作符</span>
+<span class="keyword">let</span> str = <span class="string">"Hello"</span>;
+console.log(<span class="keyword">typeof</span> str);
+<span class="comment">// 输出: string</span>
+
+<span class="keyword">let</span> num = <span class="number">42</span>;
+console.log(<span class="keyword">typeof</span> num);
+<span class="comment">// 输出: number</span>
+
+<span class="keyword">let</span> flag = <span class="keyword">true</span>;
+console.log(<span class="keyword">typeof</span> flag);
+<span class="comment">// 输出: boolean</span></pre>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-run" onclick="demo2()">运行示例</button>
+            <div class="output-area">
+                <h4>输出结果：</h4>
+                <div id="output2" class="output-content"></div>
+            </div>
+        </section>
+
+        <!-- 2.3 类型转换 -->
+        <section id="section-2-3">
+            <h2>2.3 类型转换</h2>
+            <p>JS 是弱类型，经常需要类型转换：</p>
+
+            <div class="code-compare">
+                <div class="code-block">
+                    <div class="code-header java">Java</div>
+                    <div class="code-content">
+<pre><span class="comment">// 字符串转整数</span>
+<span class="type">int</span> num = Integer.parseInt(<span class="string">"123"</span>);
+
+<span class="comment">// 整数转字符串</span>
+<span class="type">String</span> str = String.valueOf(<span class="number">123</span>);
+<span class="type">String</span> str2 = Integer.toString(<span class="number">123</span>);
+
+<span class="comment">// 自动类型转换</span>
+<span class="type">double</span> d = <span class="number">10</span>; <span class="comment">// int -> double</span></pre>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header js">JavaScript</div>
+                    <div class="code-content">
+<pre><span class="comment">// 转数字</span>
+<span class="keyword">let</span> num1 = Number(<span class="string">"123"</span>);    <span class="comment">// 123</span>
+<span class="keyword">let</span> num2 = parseInt(<span class="string">"123"</span>);  <span class="comment">// 123</span>
+<span class="keyword">let</span> num3 = parseFloat(<span class="string">"3.14"</span>); <span class="comment">// 3.14</span>
+<span class="keyword">let</span> num4 = +<span class="string">"123"</span>;          <span class="comment">// 123</span>
+
+<span class="comment">// 转字符串</span>
+<span class="keyword">let</span> str1 = String(<span class="number">123</span>);      <span class="comment">// "123"</span>
+<span class="keyword">let</span> str2 = (<span class="number">123</span>).toString(); <span class="comment">// "123"</span>
+<span class="keyword">let</span> str3 = <span class="string">""</span> + <span class="number">123</span>;        <span class="comment">// "123"</span>
+
+<span class="comment">// 转布尔</span>
+<span class="keyword">let</span> bool1 = Boolean(<span class="number">1</span>);     <span class="comment">// true</span>
+<span class="keyword">let</span> bool2 = !!<span class="number">0</span>;            <span class="comment">// false</span></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4>JS 的"假值"（Falsy）</h4>
+                <p>以下值转布尔时为 <code>false</code>：</p>
+                <p><code>0</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>, <code>false</code></p>
+                <p>其他所有值都是 <code>true</code></p>
+            </div>
+
+            <button class="btn btn-run" onclick="demo3()">运行示例</button>
+            <div class="output-area">
+                <h4>输出结果：</h4>
+                <div id="output3" class="output-content"></div>
+            </div>
+        </section>
+
+        <!-- 2.4 特殊数值 -->
+        <section id="section-2-4">
+            <h2>2.4 特殊数值</h2>
+            <p>JS 有一些特殊的数值：</p>
+
+            <div class="code-block">
+                <div class="code-header js">特殊数值</div>
+                <div class="code-content">
+<pre><span class="comment">// NaN - Not a Number</span>
+<span class="keyword">let</span> result = <span class="string">"abc"</span> / <span class="number">2</span>;
+console.log(result);           <span class="comment">// NaN</span>
+console.log(isNaN(result));    <span class="comment">// true</span>
+
+<span class="comment">// Infinity - 无穷大</span>
+<span class="keyword">let</span> inf = <span class="number">1</span> / <span class="number">0</span>;
+console.log(inf);              <span class="comment">// Infinity</span>
+console.log(isFinite(inf));    <span class="comment">// false</span>
+
+<span class="comment">// null 和 undefined</span>
+<span class="keyword">let</span> a = <span class="keyword">null</span>;       <span class="comment">// 主动设置为空</span>
+<span class="keyword">let</span> b;              <span class="comment">// 未赋值，默认 undefined</span>
+console.log(a);      <span class="comment">// null</span>
+console.log(b);      <span class="comment">// undefined</span></pre>
+                </div>
+            </div>
+
+            <button class="btn btn-run" onclick="demo4()">运行示例</button>
+            <div class="output-area">
+                <h4>输出结果：</h4>
+                <div id="output4" class="output-content"></div>
+            </div>
+        </section>
+
+        <section class="tips" id="section-summary">
+            <h2>本章小结</h2>
+            <ul>
+                <li>JS 的数字类型不区分整数和浮点数</li>
+                <li>用 <code>typeof</code> 检查变量类型</li>
+                <li>JS 有 <code>NaN</code>、<code>Infinity</code>、<code>null</code>、<code>undefined</code> 等特殊值</li>
+                <li>记住 JS 的"假值"：<code>0</code>, <code>""</code>, <code>null</code>, <code>undefined</code>, <code>NaN</code>, <code>false</code></li>
+                <li>类型转换用 <code>Number()</code>、<code>String()</code>、<code>Boolean()</code></li>
+            </ul>
+        </section>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <nav class="chapter-nav">
+            <a href="chapter01.html" title="上一章">‹</a>
+            <a href="index.html" title="首页">⌂</a>
+            <a href="chapter03.html" title="下一章">›</a>
+        </nav>
+    </footer>
+
+    <script src="editor.js"></script>
+    <script src="chapter02.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

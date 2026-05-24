@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第3章：运算符 - JavaScript 学习指南</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>第3章：运算符</h1>
+        <p class="subtitle">算术、比较、逻辑、特殊运算符</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="chapter01.html">基础语法</a></li>
+            <li><a href="chapter02.html">数据类型</a></li>
+            <li><a href="chapter03.html" class="active">运算符</a></li>
+            <li><a href="chapter04.html">流程控制</a></li>
+            <li><a href="chapter05.html">函数</a></li>
+            <li><a href="chapter06.html">数组</a></li>
+            <li><a href="chapter07.html">对象</a></li>
+            <li><a href="chapter08.html">JS特有概念</a></li>
+            <li><a href="practice.html">动手练习</a></li>
+            <li><a href="exam.html">考试</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="page-layout">
+            <aside class="sidebar">
+                <div class="sidebar-title">本章目录</div>
+                <a href="#section-3-1" class="sidebar-link">3.1 算术运算符</a>
+                <a href="#section-3-2" class="sidebar-link">3.2 比较运算符</a>
+                <a href="#section-3-3" class="sidebar-link">3.3 逻辑运算符</a>
+                <a href="#section-3-4" class="sidebar-link">3.4 赋值运算符</a>
+                <a href="#section-3-5" class="sidebar-link">3.5 自增自减</a>
+                <a href="#section-3-6" class="sidebar-link">3.6 三元运算符</a>
+                <a href="#section-summary" class="sidebar-link">本章小结</a>
+            </aside>
+            <div class="page-content">
+        <!-- 3.1 算术运算符 -->
+        <section id="section-3-1">
+            <h2>3.1 算术运算符</h2>
+            <p>大部分算术运算符和 Java 一样：</p>
+
+            <div class="code-compare">
+                <div class="code-block">
+                    <div class="code-header java">Java</div>
+                    <div class="code-content">
+<pre><span class="type">int</span> a = <span class="number">10</span>, b = <span class="number">3</span>;
+
+System.out.println(a + b);  <span class="comment">// 13</span>
+System.out.println(a - b);  <span class="comment">// 7</span>
+System.out.println(a * b);  <span class="comment">// 30</span>
+System.out.println(a / b);  <span class="comment">// 3（整数除法）</span>
+System.out.println(a % b);  <span class="comment">// 1</span></pre>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header js">JavaScript</div>
+                    <div class="code-content">
+<pre><span class="keyword">let</span> a = <span class="number">10</span>, b = <span class="number">3</span>;
+
+console.log(a + b);  <span class="comment">// 13</span>
+console.log(a - b);  <span class="comment">// 7</span>
+console.log(a * b);  <span class="comment">// 30</span>
+console.log(a / b);  <span class="comment">// 3.333...（浮点除法）</span>
+console.log(a % b);  <span class="comment">// 1</span>
+
+<span class="comment">// 幂运算（Java没有）</span>
+console.log(a ** b); <span class="comment">// 1000</span></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="diff-highlight">
+                <h4>关键差异：</h4>
+                <ul>
+                    <li>JS 的除法总是返回浮点数，Java 整数除法返回整数</li>
+                    <li>JS 有幂运算符 <code>**</code>，Java 用 <code>Math.pow()</code></li>
+                </ul>
+            </div>
+
+            <button class="btn btn-run" onclick="demo1()">运行示例</button>
+            <div class="output-area">
+                <h4>输出结果：</h4>
+                <div id="output1" class="output-content"></div>
+            </div>
+        </section>
+
+        <!-- 3.2 比较运算符 -->
+        <section id="section-3-2">
+            <h2>3.2 比较运算符</h2>
+            <p>JS 有两种相等比较，这是最重要的区别：</p>
+
+            <div class="code-compare">
+                <div class="code-block">
+                    <div class="code-header java">Java</div>
+                    <div class="code-content">
+<pre><span class="type">int</span> a = <span class="number">5</span>;
+<span class="type">String</span> b = <span class="string">"5"</span>;
+
+<span class="comment">// 比较值</span>
+System.out.println(a == <span class="number">5</span>);   <span class="comment">// true</span>
+System.out.println(a != <span class="number">3</span>);   <span class="comment">// true</span>
+System.out.println(a > <span class="number">3</span>);    <span class="comment">// true</span>
+System.out.println(a < <span class="number">10</span>);   <span class="comment">// true</span>
+
+<span class="comment">// 比较对象用 equals()</span>
+System.out.println(b.equals(<span class="string">"5"</span>)); <span class="comment">// true</span></pre>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header js">JavaScript</div>
+                    <div class="code-content">
+<pre><span class="keyword">let</span> a = <span class="number">5</span>;
+<span class="keyword">let</span> b = <span class="string">"5"</span>;
+
+<span class="comment">// 宽松相等（会类型转换）</span>
+console.log(a == b);    <span class="comment">// true</span>
+console.log(a != <span class="number">3</span>);    <span class="comment">// true</span>
+
+<span class="comment">// 严格相等（推荐！）</span>
+console.log(a === b);   <span class="comment">// false</span>
+console.log(a !== <span class="number">3</span>);   <span class="comment">// true</span>
+
+<span class="comment">// 其他比较</span>
+console.log(a > <span class="number">3</span>);     <span class="comment">// true</span>
+console.log(a < <span class="number">10</span>);    <span class="comment">// true</span></pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4>== vs === 的区别</h4>
+                <p><code>==</code> 宽松相等：会自动转换类型再比较</p>
+                <p><code>===</code> 严格相等：类型不同直接返回 false</p>
+                <p><strong>建议：始终使用 ===</strong></p>
+            </div>
+
+            <button class="btn btn-run" onclick="demo2()">运行示例</button>
+            <div class="output-area">
+                <h4>输出结果：</h4>
+                <div id="output2" class="output-content"></div>
+            </div>
+        </section>
+
+        <!-- 3.3 逻辑运算符 -->
+        <section id="section-3-3">
+            <h2>3.3 逻辑运算符</h2>
+            <p>逻辑运算符基本一样，但 JS 有一些特殊用法：</p>
+
+            <div class="code-compare">
+                <div class="code-block">
+                    <div class="code-header java">Java</div>
+                    <div class="code-content">
+<pre><span class="type">boolean</span> a = <span class="keyword">true</span>, b = <span class="keyword">false</span>;
+
+<span class="comment">// 逻辑与</span>
+System.out.println(a && b);  <span class="comment">// false</span>
+
+<span class="comment">// 逻辑或</span>
+System.out.println(a || b);  <span class="comment">// true</span>
+
+<span class="comment">// 逻辑非</span>
+System.out.println(!a);      <span class="comment">// false</span></pre>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header js">JavaScript</div>
+                    <div class="code-content">
+<pre><span class="keyword">let</span> a = <span class="keyword">true</span>, b = <span class="keyword">false</span>;
+
+<span class="comment">// 逻辑与</span>
+console.log(a && b);  <span class="comment">// false</span>
+
+<span class="comment">// 逻辑或</span>
+console.log(a || b);  <span class="comment">// true</span>
+
+<span class="comment">// 逻辑非</span>
+console.log(!a);      <span class="comment">// false</span>
+
+<span class="comment">// 短路求值（常用于设置默认值）</span>
+<span class="keyword">let</span> name = user || <span class="string">"默认名"</span>;
+<span class="keyword">let</span> obj = a && <span class="string">"some value"</span>;</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4>短路求值</h4>
+                <p><code>||</code> 返回第一个真值，常用于设置默认值</p>
+                <p><code>&&</code> 返回第一个假值，常用于条件检查</p>
+            </div>
+
+            <button class="btn btn-run" onclick="demo3()">运行示例</button>
+            <div class="output-area">
+                <h4>输出结果：</h4>
+                <div id="output3" class="output-content"></div>
+            </div>
+        </section>
+
+        <!-- 3.4 赋值运算符 -->
+        <section id="section-3-4">
+            <h2>3.4 赋值运算符</h2>
+            <p>赋值运算符和 Java 完全一样：</p>
+
+            <div class="code-block">
+                <div class="code-header js">赋值运算符</div>
+                <div class="code-content">
+<pre><span class="keyword">let</span> a = <span class="number">10</span>;
+
+a += <span class="number">5</span>;   <span class="comment">// a = a + 5  → 15</span>
+a -= <span class="number">3</span>;   <span class="comment">// a = a - 3  → 12</span>
+a *= <span class="number">2</span>;   <span class="comment">// a = a * 2  → 24</span>
+a /= <span class="number">4</span>;   <span class="comment">// a = a / 4  → 6</span>
+a %= <span class="number">4</span>;   <span class="comment">// a = a % 4  → 2</span>
+a **= <span class="number">3</span>;  <span class="comment">// a = a ** 3 → 8</span></pre>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3.5 自增自减 -->
+        <section id="section-3-5">
+            <h2>3.5 自增自减</h2>
+            <p>自增自减运算符和 Java 一样：</p>
+
+            <div class="code-block">
+                <div class="code-header js">自增自减</div>
+                <div class="code-content">
+<pre><span class="keyword">let</span> a = <span class="number">5</span>;
+
+<span class="comment">// 后置自增：先使用，后增加</span>
+console.log(a++);  <span class="comment">// 输出 5，然后 a 变成 6</span>
+console.log(a);    <span class="comment">// 6</span>
+
+<span class="comment">// 前置自增：先增加，后使用</span>
+console.log(++a);  <span class="comment">// a 先变成 7，然后输出 7</span>
+
+<span class="comment">// 自减同理</span>
+console.log(a--);  <span class="comment">// 输出 7，然后 a 变成 6</span>
+console.log(--a);  <span class="comment">// a 先变成 5，然后输出 5</span></pre>
+                </div>
+            </div>
+
+            <button class="btn btn-run" onclick="demo4()">运行示例</button>
+            <div class="output-area">
+                <h4>输出结果：</h4>
+                <div id="output4" class="output-content"></div>
+            </div>
+        </section>
+
+        <!-- 3.6 三元运算符 -->
+        <section id="section-3-6">
+            <h2>3.6 三元运算符</h2>
+            <p>三元运算符和 Java 一样：</p>
+
+            <div class="code-compare">
+                <div class="code-block">
+                    <div class="code-header java">Java</div>
+                    <div class="code-content">
+<pre><span class="type">int</span> age = <span class="number">20</span>;
+<span class="type">String</span> result = age >= <span class="number">18</span> ? <span class="string">"成年"</span> : <span class="string">"未成年"</span>;
+System.out.println(result); <span class="comment">// 成年</span></pre>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header js">JavaScript</div>
+                    <div class="code-content">
+<pre><span class="keyword">let</span> age = <span class="number">20</span>;
+<span class="keyword">let</span> result = age >= <span class="number">18</span> ? <span class="string">"成年"</span> : <span class="string">"未成年"</span>;
+console.log(result); <span class="comment">// 成年</span></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="tips" id="section-summary">
+            <h2>本章小结</h2>
+            <ul>
+                <li>JS 除法总是返回浮点数</li>
+                <li>始终使用 <code>===</code> 进行比较，避免 <code>==</code></li>
+                <li><code>||</code> 常用于设置默认值</li>
+                <li><code>&&</code> 常用于条件检查</li>
+                <li>其他运算符和 Java 基本一样</li>
+            </ul>
+        </section>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <nav class="chapter-nav">
+            <a href="chapter02.html" title="上一章">‹</a>
+            <a href="index.html" title="首页">⌂</a>
+            <a href="chapter04.html" title="下一章">›</a>
+        </nav>
+    </footer>
+
+    <script src="editor.js"></script>
+    <script src="chapter03.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

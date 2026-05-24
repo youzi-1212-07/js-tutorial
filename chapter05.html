@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第5章：函数 - JavaScript 学习指南</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>第5章：函数</h1>
+        <p class="subtitle">函数定义、参数、返回值、箭头函数</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="chapter01.html">基础语法</a></li>
+            <li><a href="chapter02.html">数据类型</a></li>
+            <li><a href="chapter03.html">运算符</a></li>
+            <li><a href="chapter04.html">流程控制</a></li>
+            <li><a href="chapter05.html" class="active">函数</a></li>
+            <li><a href="chapter06.html">数组</a></li>
+            <li><a href="chapter07.html">对象</a></li>
+            <li><a href="chapter08.html">JS特有概念</a></li>
+            <li><a href="practice.html">动手练习</a></li>
+            <li><a href="exam.html">考试</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="page-layout">
+            <aside class="sidebar">
+                <div class="sidebar-title">本章目录</div>
+                <a href="#section-5-1" class="sidebar-link">5.1 函数定义</a>
+                <a href="#section-5-2" class="sidebar-link">5.2 函数参数</a>
+                <a href="#section-5-3" class="sidebar-link">5.3 箭头函数</a>
+                <a href="#section-5-4" class="sidebar-link">5.4 回调函数</a>
+                <a href="#section-5-5" class="sidebar-link">5.5 闭包</a>
+                <a href="#section-summary" class="sidebar-link">本章小结</a>
+            </aside>
+            <div class="page-content">
+        <!-- 5.1 函数定义 -->
+        <section id="section-5-1">
+            <h2>5.1 函数定义</h2>
+            <p>JS 有多种定义函数的方式：</p>
+
+            <div class="code-compare">
+                <div class="code-block">
+                    <div class="code-header java">Java</div>
+                    <div class="code-content">
+<pre><span class="comment">// 必须在类中定义方法</span>
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="type">MyClass</span> {
+    <span class="comment">// 必须声明返回类型</span>
+    <span class="keyword">public</span> <span class="type">int</span> add(<span class="type">int</span> a, <span class="type">int</span> b) {
+        <span class="keyword">return</span> a + b;
+    }
+
+    <span class="comment">// 无返回值</span>
+    <span class="keyword">public</span> <span class="type">void</span> sayHello() {
+        System.out.println(<span class="string">"Hello"</span>);
+    }
+}</pre>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header js">JavaScript</div>
+                    <div class="code-content">
+<pre><span class="comment">// 方式1: 函数声明（推荐）</span>
+<span class="keyword">function</span> add(a, b) {
+    <span class="keyword">return</span> a + b;
+}
+
+<span class="comment">// 方式2: 函数表达式</span>
+<span class="keyword">const</span> subtract = <span class="keyword">function</span>(a, b) {
+    <span class="keyword">return</span> a - b;
+};
+
+<span class="comment">// 方式3: 箭头函数（ES6+，推荐）</span>
+<span class="keyword">const</span> multiply = (a, b) => a * b;
+
+<span class="comment">// 无返回值</span>
+<span class="keyword">function</span> sayHello() {
+    console.log(<span class="string">"Hello"</span>);
+}</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="diff-highlight">
+                <h4>关键差异：</h4>
+                <ul>
+                    <li>JS 不需要声明返回类型</li>
+                    <li>JS 不需要声明参数类型</li>
+                    <li>JS 的函数可以独立存在，不需要在类中</li>
+                    <li>箭头函数是简写形式，推荐使用</li>
+                </ul>
+            </div>
+
+            <button class="btn btn-run" onclick="demo1()">运行示例</button>
+            <div class="output-area">
+                <h4>输出结果：</h4>
+                <div id="output1" class="output-content"></div>
+            </div>
+        </section>
+
+        <!-- 5.2 函数参数 -->
+        <section id="section-5-2">
+            <h2>5.2 函数参数</h2>
+            <p>JS 的参数处理比 Java 灵活：</p>
+
+            <div class="code-compare">
+                <div class="code-block">
+                    <div class="code-header java">Java</div>
+                    <div class="code-content">
+<pre><span class="comment">// 参数个数固定</span>
+<span class="keyword">public</span> <span class="type">int</span> add(<span class="type">int</span> a, <span class="type">int</span> b) {
+    <span class="keyword">return</span> a + b;
+}
+
+<span class="comment">// 可变参数</span>
+<span class="keyword">public</span> <span class="type">int</span> sum(<span class="type">int</span>... nums) {
+    <span class="type">int</span> total = <span class="number">0</span>;
+    <span class="keyword">for</span> (<span class="type">int</span> n : nums) {
+        total += n;
+    }
+    <span class="keyword">return</span> total;
+}</pre>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header js">JavaScript</div>
+                    <div class="code-content">
+<pre><span class="comment">// 参数个数不固定</span>
+<span class="keyword">function</span> add(a, b) {
+    <span class="comment">// 多余的参数会被忽略</span>
+    <span class="comment">// 缺少的参数变成 undefined</span>
+    <span class="keyword">return</span> a + b;
+}
+add(<span class="number">1</span>, <span class="number">2</span>);      <span class="comment">// 3</span>
+add(<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>);   <span class="comment">// 3（3被忽略）</span>
+add(<span class="number">1</span>);         <span class="comment">// NaN（b是undefined）</span>
+
+<span class="comment">// 默认参数</span>
+<span class="keyword">function</span> greet(name = <span class="string">"朋友"</span>) {
+    <span class="keyword">return</span> <span class="string">"你好, "</span> + name;
+}
+
+<span class="comment">// 剩余参数</span>
+<span class="keyword">function</span> sum(...nums) {
+    <span class="keyword">return</span> nums.reduce((a, b) => a + b, <span class="number">0</span>);
+}</pre>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-run" onclick="demo2()">运行示例</button>
+            <div class="output-area">
+                <h4>输出结果：</h4>
+                <div id="output2" class="output-content"></div>
+            </div>
+        </section>
+
+        <!-- 5.3 箭头函数 -->
+        <section id="section-5-3">
+            <h2>5.3 箭头函数</h2>
+            <p>箭头函数是 ES6 引入的简写语法：</p>
+
+            <div class="code-block">
+                <div class="code-header js">箭头函数的各种写法</div>
+                <div class="code-content">
+<pre><span class="comment">// 1. 无参数</span>
+<span class="keyword">const</span> sayHello = () => <span class="string">"Hello"</span>;
+
+<span class="comment">// 2. 一个参数（可以省略括号）</span>
+<span class="keyword">const</span> double = x => x * <span class="number">2</span>;
+
+<span class="comment">// 3. 多个参数</span>
+<span class="keyword">const</span> add = (a, b) => a + b;
+
+<span class="comment">// 4. 多行代码（需要大括号和return）</span>
+<span class="keyword">const</span> calculate = (a, b) => {
+    <span class="keyword">let</span> sum = a + b;
+    <span class="keyword">return</span> sum * <span class="number">2</span>;
+};
+
+<span class="comment">// 5. 返回对象（需要括号）</span>
+<span class="keyword">const</span> createUser = (name, age) => ({name, age});</pre>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4>箭头函数 vs 普通函数</h4>
+                <p>箭头函数没有自己的 <code>this</code>，它继承外层的 <code>this</code></p>
+                <p>在回调函数中特别有用</p>
+            </div>
+
+            <button class="btn btn-run" onclick="demo3()">运行示例</button>
+            <div class="output-area">
+                <h4>输出结果：</h4>
+                <div id="output3" class="output-content"></div>
+            </div>
+        </section>
+
+        <!-- 5.4 回调函数 -->
+        <section id="section-5-4">
+            <h2>5.4 回调函数</h2>
+            <p>JS 中函数可以作为参数传递（回调函数）：</p>
+
+            <div class="code-compare">
+                <div class="code-block">
+                    <div class="code-header java">Java</div>
+                    <div class="code-content">
+<pre><span class="comment">// Java 8+ Lambda 表达式</span>
+List&lt;<span class="type">Integer</span>&gt; nums = Arrays.asList(<span class="number">1</span>,<span class="number">2</span>,<span class="number">3</span>);
+
+nums.forEach(n -> {
+    System.out.println(n);
+});
+
+<span class="comment">// 或者用方法引用</span>
+nums.forEach(System.out::println);</pre>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header js">JavaScript</div>
+                    <div class="code-content">
+<pre><span class="comment">// 函数可以作为参数</span>
+<span class="keyword">function</span> doSomething(callback) {
+    callback(<span class="string">"Hello"</span>);
+}
+
+doSomething(<span class="keyword">function</span>(msg) {
+    console.log(msg);
+});
+
+<span class="comment">// 用箭头函数更简洁</span>
+doSomething(msg => console.log(msg));
+
+<span class="comment">// 数组方法中常用</span>
+<span class="keyword">let</span> nums = [<span class="number">1</span>, <span class="number">2</span>, <span class="number">3</span>];
+nums.forEach(n => console.log(n));</pre>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-run" onclick="demo4()">运行示例</button>
+            <div class="output-area">
+                <h4>输出结果：</h4>
+                <div id="output4" class="output-content"></div>
+            </div>
+        </section>
+
+        <!-- 5.5 闭包 -->
+        <section id="section-5-5">
+            <h2>5.5 闭包（了解即可）</h2>
+            <p>闭包是 JS 的高级特性，暂时了解即可：</p>
+
+            <div class="code-block">
+                <div class="code-header js">闭包示例</div>
+                <div class="code-content">
+<pre><span class="comment">// 闭包：函数可以访问外部变量</span>
+<span class="keyword">function</span> createCounter() {
+    <span class="keyword">let</span> count = <span class="number">0</span>;  <span class="comment">// 这个变量被"记住"了</span>
+    <span class="keyword">return</span> () => {
+        count++;
+        <span class="keyword">return</span> count;
+    };
+}
+
+<span class="keyword">const</span> counter = createCounter();
+console.log(counter()); <span class="comment">// 1</span>
+console.log(counter()); <span class="comment">// 2</span>
+console.log(counter()); <span class="comment">// 3</span></pre>
+                </div>
+            </div>
+
+            <button class="btn btn-run" onclick="demo5()">运行示例</button>
+            <div class="output-area">
+                <h4>输出结果：</h4>
+                <div id="output5" class="output-content"></div>
+            </div>
+        </section>
+
+        <section class="tips" id="section-summary">
+            <h2>本章小结</h2>
+            <ul>
+                <li>JS 有三种定义函数的方式：声明、表达式、箭头函数</li>
+                <li>箭头函数最简洁，推荐使用</li>
+                <li>JS 不需要声明参数和返回值类型</li>
+                <li>函数可以作为参数传递（回调函数）</li>
+                <li>闭包让函数可以"记住"外部变量</li>
+            </ul>
+        </section>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <nav class="chapter-nav">
+            <a href="chapter04.html" title="上一章">‹</a>
+            <a href="index.html" title="首页">⌂</a>
+            <a href="chapter06.html" title="下一章">›</a>
+        </nav>
+    </footer>
+
+    <script src="editor.js"></script>
+    <script src="chapter05.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>第7章：对象 - JavaScript 学习指南</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>第7章：对象</h1>
+        <p class="subtitle">对象创建、属性、方法、JSON</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="index.html">首页</a></li>
+            <li><a href="chapter01.html">基础语法</a></li>
+            <li><a href="chapter02.html">数据类型</a></li>
+            <li><a href="chapter03.html">运算符</a></li>
+            <li><a href="chapter04.html">流程控制</a></li>
+            <li><a href="chapter05.html">函数</a></li>
+            <li><a href="chapter06.html">数组</a></li>
+            <li><a href="chapter07.html" class="active">对象</a></li>
+            <li><a href="chapter08.html">JS特有概念</a></li>
+            <li><a href="practice.html">动手练习</a></li>
+            <li><a href="exam.html">考试</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <div class="page-layout">
+            <aside class="sidebar">
+                <div class="sidebar-title">本章目录</div>
+                <a href="#section-7-1" class="sidebar-link">7.1 对象创建</a>
+                <a href="#section-7-2" class="sidebar-link">7.2 访问属性</a>
+                <a href="#section-7-3" class="sidebar-link">7.3 添加和删除属性</a>
+                <a href="#section-7-4" class="sidebar-link">7.4 遍历对象</a>
+                <a href="#section-7-5" class="sidebar-link">7.5 JSON</a>
+                <a href="#section-7-6" class="sidebar-link">7.6 解构赋值</a>
+                <a href="#section-summary" class="sidebar-link">本章小结</a>
+            </aside>
+            <div class="page-content">
+        <!-- 7.1 对象创建 -->
+        <section id="section-7-1">
+            <h2>7.1 对象创建</h2>
+            <p>JS 的对象和 Java 的类有很大不同：</p>
+
+            <div class="code-compare">
+                <div class="code-block">
+                    <div class="code-header java">Java</div>
+                    <div class="code-content">
+<pre><span class="comment">// 必须先定义类</span>
+<span class="keyword">public</span> <span class="keyword">class</span> <span class="type">Person</span> {
+    <span class="type">String</span> name;
+    <span class="type">int</span> age;
+
+    <span class="keyword">public</span> <span class="type">Person</span>(<span class="type">String</span> name, <span class="type">int</span> age) {
+        <span class="keyword">this</span>.name = name;
+        <span class="keyword">this</span>.age = age;
+    }
+
+    <span class="keyword">public</span> <span class="type">void</span> sayHello() {
+        System.out.println(<span class="string">"我是"</span> + name);
+    }
+}
+
+<span class="comment">// 然后创建对象</span>
+<span class="type">Person</span> p = <span class="keyword">new</span> <span class="type">Person</span>(<span class="string">"张三"</span>, <span class="number">25</span>);</pre>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header js">JavaScript</div>
+                    <div class="code-content">
+<pre><span class="comment">// 直接创建对象（字面量）</span>
+<span class="keyword">let</span> person = {
+    name: <span class="string">"张三"</span>,
+    age: <span class="number">25</span>,
+    sayHello: <span class="keyword">function</span>() {
+        console.log(<span class="string">"我是"</span> + <span class="keyword">this</span>.name);
+    }
+};
+
+<span class="comment">// 箭头函数写法</span>
+<span class="keyword">let</span> person2 = {
+    name: <span class="string">"李四"</span>,
+    age: <span class="number">30</span>,
+    sayHello() {
+        console.log(<span class="string">"我是"</span> + <span class="keyword">this</span>.name);
+    }
+};</pre>
+                    </div>
+                </div>
+            </div>
+
+            <div class="diff-highlight">
+                <h4>关键差异：</h4>
+                <ul>
+                    <li>JS 不需要先定义类，直接创建对象</li>
+                    <li>JS 对象的属性可以随时添加或删除</li>
+                    <li>JS 对象的方法就是属性值为函数的属性</li>
+                </ul>
+            </div>
+
+            <button class="btn btn-run" onclick="demo1()">运行示例</button>
+            <div class="output-area">
+                <h4>输出结果：</h4>
+                <div id="output1" class="output-content"></div>
+            </div>
+        </section>
+
+        <!-- 7.2 访问属性 -->
+        <section id="section-7-2">
+            <h2>7.2 访问属性</h2>
+            <p>有两种方式访问对象属性：</p>
+
+            <div class="code-compare">
+                <div class="code-block">
+                    <div class="code-header java">Java</div>
+                    <div class="code-content">
+<pre><span class="type">Person</span> p = <span class="keyword">new</span> <span class="type">Person</span>(<span class="string">"张三"</span>, <span class="number">25</span>);
+
+<span class="comment">// 用点号访问</span>
+System.out.println(p.name);
+System.out.println(p.age);
+
+<span class="comment">// 调用方法</span>
+p.sayHello();</pre>
+                    </div>
+                </div>
+
+                <div class="code-block">
+                    <div class="code-header js">JavaScript</div>
+                    <div class="code-content">
+<pre><span class="keyword">let</span> person = {
+    name: <span class="string">"张三"</span>,
+    age: <span class="number">25</span>
+};
+
+<span class="comment">// 方式1: 点号访问</span>
+console.log(person.name);  <span class="comment">// "张三"</span>
+console.log(person.age);   <span class="comment">// 25</span>
+
+<span class="comment">// 方式2: 方括号访问</span>
+console.log(person[<span class="string">"name"</span>]); <span class="comment">// "张三"</span>
+
+<span class="comment">// 动态属性名必须用方括号</span>
+<span class="keyword">let</span> key = <span class="string">"age"</span>;
+console.log(person[key]);   <span class="comment">// 25</span></pre>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn btn-run" onclick="demo2()">运行示例</button>
+            <div class="output-area">
+                <h4>输出结果：</h4>
+                <div id="output2" class="output-content"></div>
+            </div>
+        </section>
+
+        <!-- 7.3 添加和删除属性 -->
+        <section id="section-7-3">
+            <h2>7.3 添加和删除属性</h2>
+            <p>JS 对象的属性可以动态增删：</p>
+
+            <div class="code-block">
+                <div class="code-header js">动态属性</div>
+                <div class="code-content">
+<pre><span class="keyword">let</span> person = {
+    name: <span class="string">"张三"</span>
+};
+
+<span class="comment">// 添加属性</span>
+person.age = <span class="number">25</span>;
+person.gender = <span class="string">"男"</span>;
+
+<span class="comment">// 删除属性</span>
+<span class="keyword">delete</span> person.gender;
+
+<span class="comment">// 检查属性是否存在</span>
+console.log(<span class="string">"age"</span> <span class="keyword">in</span> person);      <span class="comment">// true</span>
+console.log(person.hasOwnProperty(<span class="string">"age"</span>)); <span class="comment">// true</span></pre>
+                </div>
+            </div>
+
+            <button class="btn btn-run" onclick="demo3()">运行示例</button>
+            <div class="output-area">
+                <h4>输出结果：</h4>
+                <div id="output3" class="output-content"></div>
+            </div>
+        </section>
+
+        <!-- 7.4 遍历对象 -->
+        <section id="section-7-4">
+            <h2>7.4 遍历对象</h2>
+            <p>遍历对象的属性：</p>
+
+            <div class="code-block">
+                <div class="code-header js">遍历对象</div>
+                <div class="code-content">
+<pre><span class="keyword">let</span> person = {
+    name: <span class="string">"张三"</span>,
+    age: <span class="number">25</span>,
+    city: <span class="string">"北京"</span>
+};
+
+<span class="comment">// for...in 遍历键</span>
+<span class="keyword">for</span> (<span class="keyword">let</span> key <span class="keyword">in</span> person) {
+    console.log(key + <span class="string">": "</span> + person[key]);
+}
+
+<span class="comment">// Object.keys() 获取所有键</span>
+console.log(Object.keys(person));
+<span class="comment">// ["name", "age", "city"]</span>
+
+<span class="comment">// Object.values() 获取所有值</span>
+console.log(Object.values(person));
+<span class="comment">// ["张三", 25, "北京"]</span>
+
+<span class="comment">// Object.entries() 获取键值对</span>
+console.log(Object.entries(person));
+<span class="comment">// [["name","张三"], ["age",25], ["city","北京"]]</span></pre>
+                </div>
+            </div>
+
+            <button class="btn btn-run" onclick="demo4()">运行示例</button>
+            <div class="output-area">
+                <h4>输出结果：</h4>
+                <div id="output4" class="output-content"></div>
+            </div>
+        </section>
+
+        <!-- 7.5 JSON -->
+        <section id="section-7-5">
+            <h2>7.5 JSON</h2>
+            <p>JSON 是 JS 对象的字符串表示：</p>
+
+            <div class="code-block">
+                <div class="code-header js">JSON 操作</div>
+                <div class="code-content">
+<pre><span class="comment">// JS 对象</span>
+<span class="keyword">let</span> person = {
+    name: <span class="string">"张三"</span>,
+    age: <span class="number">25</span>
+};
+
+<span class="comment">// 转换为 JSON 字符串</span>
+<span class="keyword">let</span> jsonStr = JSON.stringify(person);
+console.log(jsonStr);
+<span class="comment">// '{"name":"张三","age":25}'</span>
+
+<span class="comment">// JSON 字符串转换为对象</span>
+<span class="keyword">let</span> obj = JSON.parse(jsonStr);
+console.log(obj.name); <span class="comment">// "张三"</span>
+
+<span class="comment">// 美化输出</span>
+console.log(JSON.stringify(person, <span class="keyword">null</span>, <span class="number">2</span>));</pre>
+                </div>
+            </div>
+
+            <div class="concept-box">
+                <h4>JSON 的用途</h4>
+                <p>JSON 是前后端数据交换的标准格式</p>
+                <p>API 返回的数据通常是 JSON 格式</p>
+            </div>
+
+            <button class="btn btn-run" onclick="demo5()">运行示例</button>
+            <div class="output-area">
+                <h4>输出结果：</h4>
+                <div id="output5" class="output-content"></div>
+            </div>
+        </section>
+
+        <!-- 7.6 解构赋值 -->
+        <section id="section-7-6">
+            <h2>7.6 解构赋值</h2>
+            <p>ES6 引入的解构赋值，方便提取属性：</p>
+
+            <div class="code-block">
+                <div class="code-header js">解构赋值</div>
+                <div class="code-content">
+<pre><span class="keyword">let</span> person = {
+    name: <span class="string">"张三"</span>,
+    age: <span class="number">25</span>,
+    city: <span class="string">"北京"</span>
+};
+
+<span class="comment">// 传统方式</span>
+<span class="keyword">let</span> name = person.name;
+<span class="keyword">let</span> age = person.age;
+
+<span class="comment">// 解构赋值</span>
+<span class="keyword">let</span> {name, age} = person;
+console.log(name); <span class="comment">// "张三"</span>
+console.log(age);  <span class="comment">// 25</span>
+
+<span class="comment">// 重命名</span>
+<span class="keyword">let</span> {name: myName, age: myAge} = person;
+
+<span class="comment">// 默认值</span>
+<span class="keyword">let</span> {name, gender = <span class="string">"未知"</span>} = person;</pre>
+                </div>
+            </div>
+
+            <button class="btn btn-run" onclick="demo6()">运行示例</button>
+            <div class="output-area">
+                <h4>输出结果：</h4>
+                <div id="output6" class="output-content"></div>
+            </div>
+        </section>
+
+        <section class="tips" id="section-summary">
+            <h2>本章小结</h2>
+            <ul>
+                <li>JS 对象用字面量 <code>{}</code> 创建，不需要先定义类</li>
+                <li>用点号或方括号访问属性</li>
+                <li>对象属性可以动态添加和删除</li>
+                <li>用 <code>for...in</code> 或 <code>Object.keys()</code> 遍历</li>
+                <li>JSON 是对象的字符串表示，用于数据交换</li>
+                <li>解构赋值方便提取属性</li>
+            </ul>
+        </section>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <nav class="chapter-nav">
+            <a href="chapter06.html" title="上一章">‹</a>
+            <a href="index.html" title="首页">⌂</a>
+            <a href="chapter08.html" title="下一章">›</a>
+        </nav>
+    </footer>
+
+    <script src="editor.js"></script>
+    <script src="chapter07.js"></script>
+    <script src="theme.js"></script>
+</body>
+</html>
